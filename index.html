@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>王小明 | 全端工程師作品集</title>
+    <!-- 使用 Tailwind CSS 進行快速樣式設計 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 使用 Phosphor Icons 作為圖示庫 (輕量且美觀) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- 自定義配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            900: '#1e3a8a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', '"Microsoft JhengHei"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 自定義樣式補充 */
+        body {
+            font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #2563eb, #9333ea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .blob {
+            position: absolute;
+            filter: blur(40px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: float 10s infinite ease-in-out;
+        }
+        @keyframes float {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- 導航欄 -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-200 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                <i class="ph ph-code-block text-brand-600"></i>
+                <span>Dev<span class="text-brand-600">Ming</span></span>
+            </a>
+            
+            <!-- 電腦版選單 -->
+            <div class="hidden md:flex items-center gap-8 font-medium text-slate-600">
+                <a href="#home" class="hover:text-brand-600 transition-colors">首頁</a>
+                <a href="#about" class="hover:text-brand-600 transition-colors">關於我</a>
+                <a href="#skills" class="hover:text-brand-600 transition-colors">技能</a>
+                <a href="#projects" class="hover:text-brand-600 transition-colors">專案作品</a>
+                <a href="#contact" class="px-5 py-2 bg-brand-600 text-white rounded-full hover:bg-brand-700 transition-all shadow-lg shadow-brand-500/30">聯絡我</a>
+            </div>
+
+            <!-- 手機版漢堡選單按鈕 -->
+            <button id="mobile-menu-btn" class="md:hidden text-2xl text-slate-700 focus:outline-none">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+
+        <!-- 手機版選單 (預設隱藏) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full">
+            <div class="flex flex-col p-4 space-y-4 font-medium text-slate-600 text-center">
+                <a href="#home" class="mobile-link hover:text-brand-600">首頁</a>
+                <a href="#about" class="mobile-link hover:text-brand-600">關於我</a>
+                <a href="#skills" class="mobile-link hover:text-brand-600">技能</a>
+                <a href="#projects" class="mobile-link hover:text-brand-600">專案作品</a>
+                <a href="#contact" class="mobile-link text-brand-600 font-bold">聯絡我</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (首頁) -->
+    <section id="home" class="min-h-screen flex items-center pt-20 relative overflow-hidden">
+        <!-- 背景裝飾 -->
+        <div class="blob bg-blue-300 w-96 h-96 rounded-full top-0 left-0 mix-blend-multiply"></div>
+        <div class="blob bg-purple-300 w-96 h-96 rounded-full bottom-0 right-0 mix-blend-multiply animation-delay-2000"></div>
+
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="space-y-6 text-center md:text-left">
+                <span class="inline-block py-1 px-3 rounded-full bg-brand-100 text-brand-600 text-sm font-semibold tracking-wide">
+                    👋 你好，我是王小明
+                </span>
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight text-slate-900">
+                    將創意轉化為<br>
+                    <span class="gradient-text">高品質的程式碼</span>
+                </h1>
+                <p class="text-lg text-slate-600 leading-relaxed max-w-lg mx-auto md:mx-0">
+                    我是一名熱衷於解決問題的全端工程師。專注於打造流暢的使用者體驗與穩健的後端架構。準備好為您的下一個專案提供技術支援。
+                </p>
+                <div class="flex gap-4 justify-center md:justify-start">
+                    <a href="#projects" class="px-8 py-3 bg-brand-600 text-white rounded-lg font-medium hover:bg-brand-700 transition-all shadow-lg shadow-brand-500/30 flex items-center gap-2">
+                        查看作品 <i class="ph ph-arrow-right"></i>
+                    </a>
+                    <a href="#contact" class="px-8 py-3 bg-white text-slate-700 border border-slate-300 rounded-lg font-medium hover:bg-slate-50 transition-all">
+                        聯絡我
+                    </a>
+                </div>
+                
+                <!-- 社交連結 -->
+                <div class="flex gap-4 justify-center md:justify-start pt-4 text-2xl text-slate-500">
+                    <a href="#" class="hover:text-brand-600 transition-colors"><i class="ph ph-github-logo"></i></a>
+                    <a href="#" class="hover:text-blue-500 transition-colors"><i class="ph ph-linkedin-logo"></i></a>
+                    <a href="#" class="hover:text-sky-400 transition-colors"><i class="ph ph-twitter-logo"></i></a>
+                </div>
+            </div>
+            
+            <!-- 右側圖片/Avatar區域 -->
+            <div class="relative flex justify-center">
+                <div class="relative w-64 h-64 md:w-80 md:h-80 bg-gradient-to-br from-brand-500 to-purple-600 rounded-full flex items-center justify-center p-2 shadow-2xl animate-[float_6s_ease-in-out_infinite]">
+                    <div class="w-full h-full bg-slate-100 rounded-full overflow-hidden flex items-end justify-center">
+                        <!-- 模擬頭像：使用 SVG 替代真實照片 -->
+                        <svg class="w-full h-auto text-slate-400 translate-y-4" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+                        </svg>
+                    </div>
+                    <!-- 浮動的小卡片 -->
+                    <div class="absolute -bottom-4 -left-4 bg-white p-3 rounded-xl shadow-xl flex items-center gap-3 animate-bounce">
+                        <div class="bg-green-100 p-2 rounded-full text-green-600">
+                            <i class="ph ph-check-circle text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500">專案完成數</p>
+                            <p class="font-bold text-slate-800">50+</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section (關於我) -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">關於我</h2>
+                <div class="w-16 h-1 bg-brand-600 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">不只是寫程式，更是創造價值</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">
+                        我有 3 年的網頁開發經驗。從簡單的靜態頁面到複雜的 SaaS 應用程式，我都曾參與其中。我喜歡探索新技術，並致力於編寫乾淨、可維護的程式碼。
+                    </p>
+                    <p class="text-slate-600 mb-8 leading-relaxed">
+                        在工作之餘，我喜歡參與開源社群，或者是拿著相機去街拍。我相信良好的溝通與技術能力同樣重要。
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="text-4xl font-bold text-brand-600">03+</h4>
+                            <p class="text-slate-500 mt-1">年工作經驗</p>
+                        </div>
+                        <div>
+                            <h4 class="text-4xl font-bold text-brand-600">20+</h4>
+                            <p class="text-slate-500 mt-1">快樂的客戶</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2 grid grid-cols-2 gap-4">
+                     <!-- 裝飾用圖片格子 -->
+                    <div class="bg-slate-100 rounded-2xl h-48 w-full overflow-hidden shadow-lg transform translate-y-8">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=400&q=80" alt="Coding" class="w-full h-full object-cover">
+                    </div>
+                    <div class="bg-slate-100 rounded-2xl h-48 w-full overflow-hidden shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=400&q=80" alt="Teamwork" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section (技能) -->
+    <section id="skills" class="py-20 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">專業技能</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">我持續學習最新的技術棧，以確保能為專案選擇最合適的工具。</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- 前端 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow border border-slate-100">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mb-6 text-2xl">
+                        <i class="ph ph-desktop"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-4">前端開發</h3>
+                    <ul class="space-y-3 text-slate-600">
+                        <li class="flex items-center gap-2"><i class="ph ph-check text-brand-500"></i> HTML5 & CSS3</li>
+                        <li class="flex items-center gap-2"><i class="ph ph-check text-brand-500"></i> JavaScript (ES6+)</li>
+                        <li class="flex items-center gap-2"><i class="ph ph-check text-brand-500"></i> React.js / Next.js</li>
+                        <li class="flex items-center gap-2"><i class="ph ph-check text-brand-500"></i> Tailwind CSS</li>
+                    </ul>
+                </div>
+
+                <!-- 後端 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow border border-slate-100">
+                    <div class="w-12 h-12 bg-green-100 text-green-600 rounded-lg flex items-center justify-center mb-6 text-2xl">
+                        <i class="ph ph-database"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-4">後端與資料庫</h3>
+                    <ul class="space-y-3 text-slate-600">
+                        <li class="flex items-center gap-2"><i class="ph ph-check text-brand-500"></i> Node.js</li>
+                        <li class="flex items-center gap-2"><i class="ph ph-check text-brand-500"></i> Python (Django)</li>
+                        <li class="flex items-center gap-2"><i class="ph ph-check text-brand-500"></i> MySQL / PostgreSQL</li>
+                        <li class="flex items-center gap-2"><i class="ph ph-check text-brand-500"></i> RESTful APIs</li>
+                    </ul>
+                </div>
+
+                <!-- 工具 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow border border-slate-100">
+                    <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center mb-6 text-2xl">
+                        <i class="ph ph-wrench"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-4">開發工具</h3>
+                    <ul class="space-y-3 text-slate-600">
+                        <li class="flex items-center gap-2"><i class="ph ph-check text-brand-500"></i> Git & GitHub</li>
+                        <li class="flex items-center gap-2"><i class="ph ph-check text-brand-500"></i> Docker</li>
+                        <li class="flex items-center gap-2"><i class="ph ph-check text-brand-500"></i> AWS Basics</li>
+                        <li class="flex items-center gap-2"><i class="ph ph-check text-brand-500"></i> Figma (協作)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section (專案作品) -->
+    <section id="projects" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">精選專案</h2>
+                <div class="w-16 h-1 bg-brand-600 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="group relative bg-white rounded-xl overflow-hidden border border-slate-200 hover:shadow-2xl transition-all duration-300">
+                    <div class="h-48 bg-slate-200 overflow-hidden relative">
+                         <!-- 模擬專案封面 -->
+                        <img src="https://images.unsplash.com/photo-1557821552-17105176677c?auto=format&fit=crop&w=500&q=80" alt="E-commerce" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+                            <a href="#" class="p-3 bg-white rounded-full text-slate-900 hover:text-brand-600" title="查看程式碼"><i class="ph ph-github-logo text-xl"></i></a>
+                            <a href="#" class="p-3 bg-white rounded-full text-slate-900 hover:text-brand-600" title="線上預覽"><i class="ph ph-link text-xl"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs font-bold text-brand-600 mb-2 uppercase tracking-wider">電子商務</div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">極簡風格購物網</h3>
+                        <p class="text-slate-600 mb-4 line-clamp-2">這是一個使用 React 與 Node.js 構建的全端購物網站，具備購物車、會員系統與金流串接功能。</p>
+                        <div class="flex flex-wrap gap-2 text-sm text-slate-500">
+                            <span class="bg-slate-100 px-2 py-1 rounded">React</span>
+                            <span class="bg-slate-100 px-2 py-1 rounded">Node.js</span>
+                            <span class="bg-slate-100 px-2 py-1 rounded">MongoDB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="group relative bg-white rounded-xl overflow-hidden border border-slate-200 hover:shadow-2xl transition-all duration-300">
+                    <div class="h-48 bg-slate-200 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=500&q=80" alt="Dashboard" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+                            <a href="#" class="p-3 bg-white rounded-full text-slate-900 hover:text-brand-600"><i class="ph ph-github-logo text-xl"></i></a>
+                            <a href="#" class="p-3 bg-white rounded-full text-slate-900 hover:text-brand-600"><i class="ph ph-link text-xl"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs font-bold text-brand-600 mb-2 uppercase tracking-wider">生產力工具</div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">任務管理儀表板</h3>
+                        <p class="text-slate-600 mb-4 line-clamp-2">提供拖拉式的任務管理功能，數據視覺化圖表，幫助團隊更有效率地追蹤專案進度。</p>
+                        <div class="flex flex-wrap gap-2 text-sm text-slate-500">
+                            <span class="bg-slate-100 px-2 py-1 rounded">Vue.js</span>
+                            <span class="bg-slate-100 px-2 py-1 rounded">Firebase</span>
+                            <span class="bg-slate-100 px-2 py-1 rounded">Chart.js</span>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Project 3 -->
+                 <div class="group relative bg-white rounded-xl overflow-hidden border border-slate-200 hover:shadow-2xl transition-all duration-300">
+                    <div class="h-48 bg-slate-200 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=500&q=80" alt="Website" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+                            <a href="#" class="p-3 bg-white rounded-full text-slate-900 hover:text-brand-600"><i class="ph ph-github-logo text-xl"></i></a>
+                            <a href="#" class="p-3 bg-white rounded-full text-slate-900 hover:text-brand-600"><i class="ph ph-link text-xl"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs font-bold text-brand-600 mb-2 uppercase tracking-wider">Landing Page</div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">企業形象網站</h3>
+                        <p class="text-slate-600 mb-4 line-clamp-2">為一家新創公司設計的高互動性官網，包含複雜的 CSS 動畫與 RWD 適應性設計。</p>
+                        <div class="flex flex-wrap gap-2 text-sm text-slate-500">
+                            <span class="bg-slate-100 px-2 py-1 rounded">HTML/SASS</span>
+                            <span class="bg-slate-100 px-2 py-1 rounded">JS</span>
+                            <span class="bg-slate-100 px-2 py-1 rounded">GSAP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <a href="#" class="inline-flex items-center gap-2 text-brand-600 font-bold hover:text-brand-700 hover:underline">
+                    在 GitHub 查看更多專案 <i class="ph ph-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section (聯絡我) -->
+    <section id="contact" class="py-20 bg-slate-50">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">聯絡我</h2>
+                <p class="text-slate-600">有任何合作想法？或者只是想喝杯咖啡聊聊天？隨時歡迎來信！</p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col md:flex-row">
+                <!-- 聯絡資訊 -->
+                <div class="bg-brand-600 p-8 md:w-1/3 text-white flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold mb-6">聯絡資訊</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-3">
+                                <i class="ph ph-envelope-simple text-2xl opacity-80"></i>
+                                <div>
+                                    <p class="text-xs opacity-70 uppercase">Email</p>
+                                    <p class="font-medium">ming@example.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="ph ph-phone text-2xl opacity-80"></i>
+                                <div>
+                                    <p class="text-xs opacity-70 uppercase">電話</p>
+                                    <p class="font-medium">0912-345-678</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="ph ph-map-pin text-2xl opacity-80"></i>
+                                <div>
+                                    <p class="text-xs opacity-70 uppercase">地點</p>
+                                    <p class="font-medium">台北市, 台灣</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <p class="text-sm opacity-70 mb-2">追蹤我</p>
+                        <div class="flex gap-4">
+                            <a href="#" class="hover:text-white/80 transition-colors"><i class="ph ph-github-logo text-xl"></i></a>
+                            <a href="#" class="hover:text-white/80 transition-colors"><i class="ph ph-instagram-logo text-xl"></i></a>
+                            <a href="#" class="hover:text-white/80 transition-colors"><i class="ph ph-linkedin-logo text-xl"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 聯絡表單 -->
+                <div class="p-8 md:w-2/3">
+                    <form onsubmit="event.preventDefault(); alert('感謝您的訊息！這只是一個測試表單，資料不會真的送出。');" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">您的姓名</label>
+                                <input type="text" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all" placeholder="王大明" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">電子郵件</label>
+                                <input type="email" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all" placeholder="name@example.com" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">主旨</label>
+                            <input type="text" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all" placeholder="專案合作洽詢" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">訊息內容</label>
+                            <textarea rows="4" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all" placeholder="請告訴我更多關於您的專案細節..." required></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-brand-600 text-white font-bold rounded-lg hover:bg-brand-700 transition-colors shadow-lg shadow-brand-500/30">
+                            發送訊息
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-8 border-t border-slate-800">
+        <div class="container mx-auto px-6 text-center">
+            <div class="mb-4 text-2xl font-bold text-white flex justify-center items-center gap-2">
+                 <i class="ph ph-code-block text-brand-500"></i> DevMing
+            </div>
+            <p class="text-sm mb-4">© 2025 王小明. All rights reserved. <br>此網頁為作品集測試範例，所有資料均為虛構。</p>
+            <p class="text-xs text-slate-500">Built with HTML5 & Tailwind CSS</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript 邏輯 -->
+    <script>
+        // 手機版選單切換邏輯
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 點擊手機版連結後自動收起選單
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 導航欄滾動效果 (Navbar Scroll Effect)
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md', 'bg-white/95');
+                navbar.classList.remove('bg-white/80');
+            } else {
+                navbar.classList.remove('shadow-md', 'bg-white/95');
+                navbar.classList.add('bg-white/80');
+            }
+        });
+    </script>
+</body>
+</html>
